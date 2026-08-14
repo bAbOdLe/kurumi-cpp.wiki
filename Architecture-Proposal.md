@@ -1,7 +1,6 @@
-
-1. 디스코드 봇을 통해 거래 최종 확인을 받는 구조를 사용.
-2. AI가 요청사항 테이블을 소유해 원하는 정보를 뉴스, 토스에 요청하는 것이 가능해야함.
-   이를 위해서는 각 요청을 관리하고 라우팅하는 Switch모듈(클래스)이 필요해보임. 
-3. 생각해보니 API 키 설정등을 할 설정 JSON이 필요할듯
-
-<img width="852" height="522" alt="Arch_diagram_rev_0 1 drawio drawio" src="https://github.com/user-attachments/assets/51fb0923-8a09-42b5-9e22-aa59323dce18" />
+1. AI는 거래 대상의 리스트만 제공하고 최종 판단은 고정된 알고리즘이 함.
+- 알고리즘은 아마 과열 여부와 제안한 개수의 조정등을 수행.
+2. LLM은 네이버 MCP를 통해 뉴스정보를 얻고, 거래 현황, 고열여부는 Kurumi에게 토스 API 호출 통해 파악.
+- LLM은 MCP 연결 정보와 RequestTable이라는 Kurumi API를 알고 있음. (Qwen에 고정 형식 출력 기능이 있는듯)
+3. RequestSwitch는 이벤트 루프 구조로 작동? 네트워크 쓰레드를 분리하고 큐로 연결하는 방법...
+<img width="2148" height="1443" alt="kurumi_arch_rev2 drawio" src="https://github.com/user-attachments/assets/04577d50-0a6f-473c-a8a4-1aae5b620cbd" />
