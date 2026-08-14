@@ -1,4 +1,5 @@
-# Main Thought
+# Concept
+## Main Thought
 봇으로 만들거임, not webhook
 
 ~~요즘 자주 쓰이는 버튼식의 인터페이스를 채용~~
