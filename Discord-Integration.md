@@ -35,3 +35,132 @@ LLM으로 인한 주기적 실행 병목 발생시 알림
 주기적 실행의 중지
 
 루프의 수동 실행
+
+# API
+
+## send message
+
+POST
+```
+https://discord.com/api/v10/channels/{channel.id}/messages
+
+# 아래는 서버 일반챗 id
+https://discord.com/api/v10/channels/1486296018864836660/messages
+```
+
+Header에 
+Authorization: Bot {봇 토큰}
+
+Responce
+```json
+{
+    "type": 0,
+    "content": "test",
+    "mentions": [],
+    "mention_roles": [],
+    "attachments": [],
+    "embeds": [],
+    "timestamp": "2026-08-15T13:21:49.275000+00:00",
+    "edited_timestamp": null,
+    "flags": 0,
+    "components": [],
+    "id": "1538175886531239997",    # message id
+    "channel_id": "1486296018864836660",
+    "author": {
+        "id": "1538166433425657898",    
+        "username": "stockBot",
+        "avatar": null,
+        "discriminator": "1537",
+        "public_flags": 0,
+        "flags": 0,
+        "bot": true,
+        "banner": null,
+        "accent_color": null,
+        "global_name": null,
+        "avatar_decoration_data": null,
+        "collectibles": null,
+        "display_name_styles": null,
+        "banner_color": null,
+        "clan": null,
+        "primary_guild": null
+    },
+    "pinned": false,
+    "mention_everyone": false,
+    "tts": false
+}
+```
+
+## Reactions
+### attach reaction
+
+PUT
+```
+https://discord.com/api/v10/channels/{channel.id}/messages/{message.id}/reactions/{유니코드인 경우엔 "😂", 커스텀 이모지인 경우엔 {이모지 이름}{customEmoji.id}}/@me
+
+# 아래는 테스트
+https://discord.com/api/v10/channels/1486296018864836660/messages/1538172776467271741/reactions/mollaMoeRayExposure:1518884079712338000/@me
+```
+
+서버측 응답 없음
+
+### check if who attached curtain reaction on message
+
+GET
+```
+https://discord.com/api/v10/channels/{channel.id}/messages/{message.id}/reactions/{유니코드인 경우엔 "😂", 커스텀 이모지인 경우엔 {이모지 이름}{customEmoji.id}}
+https://discord.com/api/v10/channels/1486296018864836660/messages/1538172776467271741/reactions/mollaMoeRayExposure:1518884079712338000
+```
+
+```json
+[
+    {
+        "id": "369811321736134656",    # user.id
+        "username": "enadori_oishii",
+        "avatar": "3e4b07c963857173aeaa2436ecc45833",
+        "discriminator": "0",
+        "public_flags": 64,
+        "flags": 64,
+        "banner": null,
+        "accent_color": null,
+        "global_name": "neworld",
+        "avatar_decoration_data": {
+            "asset": "a_9661cf3296ac236d8815e3f5b809a467",
+            "sku_id": "1341506443567693824",
+            "expires_at": null
+        },
+        "collectibles": null,
+        "display_name_styles": null,
+        "banner_color": null,
+        "clan": {
+            "identity_guild_id": "140933721929940992",
+            "identity_enabled": true,
+            "tag": "BF",
+            "badge": "2d5531c7c57d71b34e58805ffc54a473"
+        },
+        "primary_guild": {
+            "identity_guild_id": "140933721929940992",
+            "identity_enabled": true,
+            "tag": "BF",
+            "badge": "2d5531c7c57d71b34e58805ffc54a473"
+        }
+    },
+    {
+        "id": "1538166433425657898",
+        "username": "stockBot",
+        "avatar": null,
+        "discriminator": "1537",
+        "public_flags": 0,
+        "flags": 0,
+        "bot": true,
+        "banner": null,
+        "accent_color": null,
+        "global_name": null,
+        "avatar_decoration_data": null,
+        "collectibles": null,
+        "display_name_styles": null,
+        "banner_color": null,
+        "clan": null,
+        "primary_guild": null
+    }
+]
+```
