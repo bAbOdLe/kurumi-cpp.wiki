@@ -3,4 +3,5 @@
 2. LLM은 네이버 MCP를 통해 뉴스정보를 얻고, 거래 현황, 고열여부는 Kurumi에게 토스 API 호출 통해 파악.
 - LLM은 MCP 연결 정보와 RequestTable이라는 Kurumi API를 알고 있음. (Qwen에 고정 형식 출력 기능이 있는듯)
 3. RequestSwitch는 이벤트 루프 구조로 작동? 네트워크 쓰레드를 분리하고 큐로 연결하는 방법...
+4. 테스크 스케쥴링은 stdexec 쓸거임 
 <img  alt="REV2 7 drawio (1)" src="https://github.com/user-attachments/assets/b748646b-7192-4318-9a55-54abf7de3c24" />
