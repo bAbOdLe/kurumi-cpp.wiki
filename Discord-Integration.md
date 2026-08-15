@@ -51,6 +51,9 @@ https://discord.com/api/v10/channels/1486296018864836660/messages
 Header에 
 Authorization: Bot {봇 토큰}
 
+Body에 json으로
+"content":"{message}"
+
 Responce
 ```json
 {
